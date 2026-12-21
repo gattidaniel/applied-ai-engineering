@@ -1,7 +1,7 @@
 [project]
 name = "applied-ai-engineering"
 version = "0.1.0"
-description = "Add your description here"
+description = "An AI-powered incident investigation system for analyzing operational events and generating evidence-based diagnoses."
 readme = "README.md"
 authors = [
     { name = "Daniel Gatti", email = "daniel.gatti.07@gmail.com" }

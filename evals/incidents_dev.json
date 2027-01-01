@@ -1,0 +1,242 @@
+[
+  {
+    "case_id": "EVAL-001",
+    "input": {
+      "service": "checkout",
+      "description": "Checkout returns HTTP 500 errors",
+      "evidence": [
+        {
+          "id": "E1",
+          "message": "Database connection refused"
+        },
+        {
+          "id": "E2",
+          "message": "Database process unavailable"
+        },
+        {
+          "id": "E3",
+          "message": "No deployments in the last 24 hours"
+        }
+      ]
+    },
+    "expected_label": "database",
+    "expected_evidence_ids": ["E1", "E2"],
+    "label_reason": "Database process unavailable and connection failures support a database-related diagnosis."
+  },
+  {
+    "case_id": "EVAL-002",
+    "input": {
+      "service": "authentication",
+      "description": "Users cannot log in",
+      "evidence": [
+        {
+          "id": "E1",
+          "message": "Version 2.4.1 deployed at 10:00"
+        },
+        {
+          "id": "E2",
+          "message": "New version rejects valid authentication tokens"
+        },
+        {
+          "id": "E3",
+          "message": "Previous version accepts the same tokens"
+        }
+      ]
+    },
+    "expected_label": "deployment",
+    "expected_evidence_ids": ["E1","E2","E3"],
+    "label_reason": "A recent release seems to reject authentication tokens support a deployment diagnosis."
+  },
+  {
+    "case_id": "EVAL-003",
+    "input": {
+      "service": "payment",
+      "description": "Payments cannot be completed",
+      "evidence": [
+        {
+          "id": "E1",
+          "message": "External payment gateway returns HTTP 503"
+        },
+        {
+          "id": "E2",
+          "message": "Payment gateway reports an outage"
+        },
+        {
+          "id": "E3",
+          "message": "Local CPU and memory usage are normal"
+        }
+      ]
+    },
+    "expected_label": "dependency",
+    "expected_evidence_ids": ["E1", "E2"],
+    "label_reason": "The external payment gateway failures support a dependency diagnosis"
+  },
+  {
+    "case_id": "EVAL-004",
+    "input": {
+      "service": "search",
+      "description": "Search pods are repeatedly restarting",
+      "evidence": [
+        {
+          "id": "E1",
+          "message": "Kubernetes pod terminated: OOMKilled"
+        },
+        {
+          "id": "E2",
+          "message": "Container memory usage exceeds its limit"
+        },
+        {
+          "id": "E3",
+          "message": "No recent deployments"
+        }
+      ]
+    },
+    "expected_label": "resource_exhaustion",
+    "expected_evidence_ids": ["E1", "E2"],
+    "label_reason": "Pods being terminated due to OOM support a resource exhaustion diagnosis"
+  },
+  {
+    "case_id": "EVAL-005",
+    "input": {
+      "service": "inventory",
+      "description": "Inventory updates are failing",
+      "evidence": [
+        {
+          "id": "E1",
+          "message": "HTTP 500 internal server error"
+        },
+        {
+          "id": "E2",
+          "message": "Database metrics temporarily unavailable"
+        },
+        {
+          "id": "E3",
+          "message": "Deployment history unavailable"
+        }
+      ]
+    },
+    "expected_label": "insufficient_evidence",
+    "expected_evidence_ids": ["E1", "E2"],
+    "label_reason": "There is not enought evidence to do a diagnosis"
+  },
+ {
+    "case_id": "EVAL-006",
+    "input": {
+      "service": "catalog",
+      "description": "Product pages return HTTP 500.",
+      "evidence": [
+        {
+          "id": "E1",
+          "message": "Database queries fail with connection timeout."
+        },
+        {
+          "id": "E2",
+          "message": "Database instance is unreachable from the application."
+        },
+        {
+          "id": "E3",
+          "message": "Application CPU usage is normal."
+        }
+      ]
+    },
+    "expected_label": "database",
+    "expected_evidence_ids": ["E1", "E2"],
+    "label_reason": "Database connection timeouts and an unreachable database instance support a database-related diagnosis."
+  },
+  {
+    "case_id": "EVAL-007",
+    "input": {
+      "service": "notifications",
+      "description": "Notification delivery stopped.",
+      "evidence": [
+        {
+          "id": "E1",
+          "message": "A new application version changed the message serialization format."
+        },
+        {
+          "id": "E2",
+          "message": "Consumers reject messages produced by the new version."
+        },
+        {
+          "id": "E3",
+          "message": "Messages produced by the previous version are accepted."
+        }
+      ]
+    },
+    "expected_label": "deployment",
+    "expected_evidence_ids": ["E1", "E2", "E3"],
+    "label_reason": "A recent version changing the serialization format and causing message rejections supports a deployment diagnosis."
+  },
+  {
+    "case_id": "EVAL-008",
+    "input": {
+      "service": "shipping",
+      "description": "Shipping estimates cannot be calculated.",
+      "evidence": [
+        {
+          "id": "E1",
+          "message": "External carrier API returns HTTP 503."
+        },
+        {
+          "id": "E2",
+          "message": "Carrier status page confirms an outage."
+        },
+        {
+          "id": "E3",
+          "message": "Internal application health checks pass."
+        }
+      ]
+    },
+    "expected_label": "dependency",
+    "expected_evidence_ids": ["E1", "E2"],
+    "label_reason": "External carrier API errors and a confirmed outage support a dependency diagnosis."
+  },
+  {
+    "case_id": "EVAL-009",
+    "input": {
+      "service": "recommendations",
+      "description": "Recommendation requests experience high latency.",
+      "evidence": [
+        {
+          "id": "E1",
+          "message": "CPU utilization reaches 100%."
+        },
+        {
+          "id": "E2",
+          "message": "CPU throttling increases significantly."
+        },
+        {
+          "id": "E3",
+          "message": "Latency returns to normal when synthetic traffic decreases."
+        }
+      ]
+    },
+    "expected_label": "resource_exhaustion",
+    "expected_evidence_ids": ["E1", "E2", "E3"],
+    "label_reason": "100% CPU utilization, throttling, and recovery under lower traffic support a resource exhaustion diagnosis."
+  },
+  {
+    "case_id": "EVAL-010",
+    "input": {
+      "service": "orders",
+      "description": "Order creation intermittently fails.",
+      "evidence": [
+        {
+          "id": "E1",
+          "message": "Generic HTTP 500 errors are observed."
+        },
+        {
+          "id": "E2",
+          "message": "Application logs are unavailable."
+        },
+        {
+          "id": "E3",
+          "message": "Dependency health and deployment history are unknown."
+        }
+      ]
+    },
+    "expected_label": "insufficient_evidence",
+    "expected_evidence_ids": ["E1","E2"],
+    "label_reason": "Unavailable logs and unknown dependency or deployment status mean there is not enough evidence to make a diagnosis."
+  }
+]
